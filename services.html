@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="Images/favicon.png" />
+  <title>VettedStay Services – Tenant Screening Explained</title>
+
+  <style>
+    :root {
+      --primary:#7cb342;
+      --primary-dark:#689f38;
+      --secondary:#2e7d99;
+      --secondary-dark:#236d87;
+      --text:#2c3e50;
+      --text-light:#5a6c7d;
+      --bg:#ffffff;
+      --bg-light:#f7fafc;
+      --border:#e2e8f0;
+      --radius-md:16px;
+      --shadow-md:0 10px 25px rgba(0,0,0,.1);
+      --max-width:1200px;
+    }
+
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    header {
+      position:sticky; top:0; z-index:50;
+      background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.08);
+    }
+
+    nav {
+      max-width:var(--max-width);
+      margin:auto;
+      padding:1rem 2rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo img { height:44px; }
+
+    .nav-links {
+      list-style:none;
+      display:flex;
+      gap:2rem;
+      margin:0; padding:0;
+    }
+
+    .nav-links a { font-weight:500; text-decoration:none; color:inherit; }
+
+    .hero {
+      background:linear-gradient(135deg,var(--secondary),var(--secondary-dark));
+      color:#fff;
+      text-align:center;
+      padding:4rem 2rem;
+    }
+
+    .hero h1 { font-size:3rem; margin-bottom:1rem; }
+    .hero p { font-size:1.2rem; opacity:.95; }
+
+    .services {
+      max-width:var(--max-width);
+      margin:auto;
+      padding:4rem 2rem;
+    }
+
+    .service-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:2rem;
+    }
+
+    .service {
+      background:#fff;
+      border-radius:var(--radius-md);
+      box-shadow:var(--shadow-md);
+      padding:2.5rem 2rem;
+    }
+
+    .service h3 { margin-top:.5rem; }
+    .service p { color:var(--text-light); }
+
+    .icon { font-size:2rem; }
+
+    .cta-section {
+      background:var(--bg-light);
+      text-align:center;
+      padding:4rem 2rem;
+    }
+
+    .cta {
+      display:inline-block;
+      margin-top:1.5rem;
+      padding:1rem 2.5rem;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 8px 22px rgba(124,179,66,.45);
+    }
+
+    footer {
+      background:var(--text);
+      color:#fff;
+      text-align:center;
+      padding:2rem;
+    }
+
+    @media(max-width:768px){
+      .hero h1 { font-size:2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><img src="Images/logo.png" alt="VettedStay"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="bundles.html">Pricing</a></li>
+      <li><a href="contact_page.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Tenant Screening Services</h1>
+  <p>Understand exactly what we check — and why it matters</p>
+</section>
+
+<section class="services">
+  <div class="service-grid">
+
+    <div class="service">
+      <div class="icon">⚡</div>
+      <h3>Pre‑Screening (QuickCheck)</h3>
+      <p>A fast, no‑consent risk signal to help you filter applicants before viewings.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">🆔</div>
+      <h3>Identity Verification</h3>
+      <p>Verifies the applicant’s identity using official South African data sources.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">💳</div>
+      <h3>Credit & Payment Behaviour</h3>
+      <p>Reviews credit records, defaults, judgments, and repayment patterns.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">🏠</div>
+      <h3>Rental History</h3>
+      <p>Shows past rental behaviour to help predict future reliability.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">👔</div>
+      <h3>Employment Verification</h3>
+      <p>Confirms current and past employment details where required.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">🏦</div>
+      <h3>Bank & Affordability Checks</h3>
+      <p>Validates income and account ownership to assess affordability.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">🚨</div>
+      <h3>Fraud & Risk Flags</h3>
+      <p>Identifies identity mismatches and high‑risk patterns early.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">📄</div>
+      <h3>Criminal Record Checks</h3>
+      <p>Official fingerprint‑based SAPS checks available on request.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to screen your next tenant?</h2>
+  <p>Choose the screening level that fits your needs and budget.</p>
+  <a href="bundles.html" class="cta">View Pricing</a>
+</section>
+
+<footer>
+  <p>&copy; 2025 VettedStay · Professional Tenant Screening</p>
+</footer>
+
+</body>
+</html>

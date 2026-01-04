@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="Images/favicon.png" />
+  <title>VettedStay – Tenant Screening from R99</title>
+
+  <style>
+    :root {
+      --primary:#7cb342;
+      --primary-dark:#689f38;
+      --secondary:#2e7d99;
+      --secondary-dark:#236d87;
+      --text:#2c3e50;
+      --text-light:#5a6c7d;
+      --bg:#ffffff;
+      --bg-light:#f7fafc;
+      --border:#e2e8f0;
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.1);
+      --max-width:1200px;
+      --transition:400ms ease;
+    }
+
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    a { text-decoration:none; color:inherit; }
+
+    header {
+      position:sticky; top:0; z-index:50;
+      background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.08);
+    }
+
+    nav {
+      max-width:var(--max-width);
+      margin:auto;
+      padding:1rem 2rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo img { height:44px; }
+
+    .nav-links {
+      list-style:none;
+      display:flex;
+      gap:2rem;
+      margin:0; padding:0;
+    }
+
+    .nav-links a { font-weight:500; }
+
+    /* HERO */
+    .hero {
+      max-width:var(--max-width);
+      margin:auto;
+      padding:4rem 2rem;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:3rem;
+      align-items:center;
+    }
+
+    .hero h1 {
+      font-size:3rem;
+      line-height:1.2;
+      margin-bottom:1rem;
+    }
+
+    .hero p {
+      font-size:1.25rem;
+      color:var(--text-light);
+      margin-bottom:2rem;
+    }
+
+    .cta {
+      display:inline-block;
+      padding:1rem 2.5rem;
+      border-radius:40px;
+      font-weight:600;
+      background:var(--primary);
+      color:#fff;
+      box-shadow:0 6px 20px rgba(124,179,66,.4);
+      transition:var(--transition);
+    }
+
+    .cta.secondary {
+      background:#fff;
+      color:var(--primary);
+      border:2px solid var(--primary);
+    }
+
+    .cta:hover { transform:translateY(-2px); }
+
+    .hero-buttons {
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .hero img {
+      width:100%;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    /* PRICING SNAPSHOT */
+    .pricing-snapshot {
+      background:var(--bg-light);
+      padding:3rem 2rem;
+      text-align:center;
+    }
+
+    .pricing-grid {
+      max-width:900px;
+      margin:2rem auto 0;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1.5rem;
+    }
+
+    .price-card {
+      background:#fff;
+      padding:2rem;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+    }
+
+    .price-card.popular { border:3px solid var(--primary); }
+
+    .badge {
+      position:absolute;
+      top:-12px; left:50%;
+      transform:translateX(-50%);
+      background:var(--primary);
+      color:#fff;
+      padding:.3rem .9rem;
+      border-radius:20px;
+      font-size:.8rem;
+      font-weight:700;
+    }
+
+    .price {
+      font-size:2rem;
+      font-weight:700;
+      color:var(--secondary);
+      margin:.5rem 0;
+    }
+
+    /* TRUST FLIP CARDS */
+    .trust {
+      max-width:var(--max-width);
+      margin:auto;
+      padding:4rem 2rem;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:2rem;
+    }
+
+    .trust-item { perspective:1200px; }
+
+    .trust-card {
+      position:relative;
+      width:100%;
+      height:180px;
+      transform-style:preserve-3d;
+      transition:transform 700ms ease;
+    }
+
+    /* Hover trigger (desktop) */
+    @media (hover:hover) {
+      .trust-card:hover { transform:rotateY(180deg); }
+    }
+
+    /* Scroll / visibility trigger */
+    .trust-card.is-visible { transform:rotateY(180deg); }
+
+    .trust-face {
+      position:absolute;
+      inset:0;
+      backface-visibility:hidden;
+      border-radius:var(--radius);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      text-align:center;
+      font-weight:600;
+      box-shadow:var(--shadow);
+    }
+
+    .trust-front { background:var(--bg-light); }
+
+    .trust-back {
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      transform:rotateY(180deg);
+    }
+
+    /* COST SECTION */
+    .cost {
+      background:#fff4f4;
+      padding:3rem 2rem;
+      text-align:center;
+    }
+
+    /* TENANT PAY */
+    .tenant-pay {
+      background:var(--bg-light);
+      padding:4rem 2rem;
+      text-align:center;
+    }
+
+    footer {
+      background:var(--text);
+      color:#fff;
+      text-align:center;
+      padding:2rem;
+    }
+
+    @media(max-width:900px){
+      .hero { grid-template-columns:1fr; }
+      .hero h1 { font-size:2.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <img src="Images/logo.png" alt="VettedStay Logo">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="bundles.html">Pricing</a></li>
+      <li><a href="contact_page.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Tenant Screening from R99<br>Built for Everyday Landlords</h1>
+    <p>Professional, POPIA-compliant tenant screening using official South African data. No subscriptions. No inflated fees.</p>
+    <div class="hero-buttons">
+      <a href="bundles.html" class="cta">Start Screening</a>
+      <a href="bundles.html" class="cta secondary">Compare Options</a>
+    </div>
+  </div>
+  <img src="Images/hero-dashboard.png" alt="Tenant screening dashboard">
+</section>
+
+<section class="pricing-snapshot">
+  <h2>Choose Your Screening Level</h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>QuickCheck</h3>
+      <div class="price">R99</div>
+      <p>Fast pre-screen for red flags</p>
+    </div>
+    <div class="price-card popular">
+      <div class="badge">Most Popular</div>
+      <h3>SmartScreen</h3>
+      <div class="price">R249</div>
+      <p>Complete tenant screening</p>
+    </div>
+    <div class="price-card">
+      <h3>SecureLease</h3>
+      <div class="price">R449</div>
+      <p>Maximum confidence before signing</p>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-item"><div class="trust-card"><div class="trust-face trust-front">Official Data Sources</div><div class="trust-face trust-back">Verified government & bureau databases</div></div></div>
+  <div class="trust-item"><div class="trust-card"><div class="trust-face trust-front">POPIA-Compliant</div><div class="trust-face trust-back">Consent-based lawful screening</div></div></div>
+  <div class="trust-item"><div class="trust-card"><div class="trust-face trust-front">Fast Turnaround</div><div class="trust-face trust-back">Most reports in 24–48 hours</div></div></div>
+  <div class="trust-item"><div class="trust-card"><div class="trust-face trust-front">No Subscriptions</div><div class="trust-face trust-back">Pay only when you screen</div></div></div>
+</section>
+
+<section class="cost">
+  <h2>One bad tenant can cost R30,000+</h2>
+  <p>Unpaid rent · Legal fees · Property damage · Stress</p>
+  <p><strong>A SmartScreen costs less than one day’s rent.</strong></p>
+  <a href="bundles.html" class="cta">Start SmartScreen</a>
+</section>
+
+<section class="tenant-pay">
+  <h2>Let the tenant pay — you stay protected</h2>
+  <p>Send a secure screening link. The tenant pays and consents. You receive the full report.</p>
+  <a href="bundles.html" class="cta">Send Screening Link</a>
+</section>
+
+<footer>
+  <p>&copy; 2025 VettedStay · Professional Tenant Screening</p>
+</footer>
+
+<script>
+  const trustCards = document.querySelectorAll('.trust-card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, { threshold: 0.6 });
+
+  trustCards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
